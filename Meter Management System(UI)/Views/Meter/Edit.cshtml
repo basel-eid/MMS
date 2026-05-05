@@ -1,0 +1,34 @@
+﻿@model Meter_Management_System_UI_.Models.ViewModel.MeterUpdateViewModel;
+<form asp-action="Edit" method="post" enctype="multipart/form-data">
+    <input type="hidden" asp-for="Id" />
+    
+    <div class="mb-3">
+        <label asp-for="SerialNumber" class="form-label">Serial Number</label>
+        <input asp-for="SerialNumber" class="form-control" readonly />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Status" class="form-label">Meter Status</label>
+        <select asp-for="Status" class="form-select">
+            <option value="OnStock">On Stock</option>
+            <option value="AssignedToAgent">Assigned To Agent</option>
+            <option value="InstalledAtCustomer">Installed At Customer</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Update Image</label>
+        @if (!string.IsNullOrEmpty(Model.ImageUrl))
+        {
+            <div class="mb-2">
+                <img src="https://localhost:7009/@Model.ImageUrl" width="120" class="rounded shadow-sm" />
+            </div>
+        }
+        <input asp-for="ImageFile" type="file" class="form-control" />
+    </div>
+
+    <div class="mt-4">
+        <button type="submit" class="btn btn-success">Save Changes</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+    </div>
+</form>

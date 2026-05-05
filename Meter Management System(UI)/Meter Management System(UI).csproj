@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+	  <DiscoverPrecompressedAssets>false</DiscoverPrecompressedAssets>
+    <RootNamespace>Meter_Management_System_UI_</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Meter Management System\Meter Management System.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,67 @@
+﻿@using Meter_Management_System_UI_.Models.ViewModel
+@model MeterBulkCreateViewModel
+
+@{
+    ViewData["Title"] = "Bulk Add Meters";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card shadow border-0">
+                
+                <div class="card-header bg-primary text-white py-3 d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0"><i class="bi bi-stack me-2"></i>Bulk Add Meters</h5>
+                    
+                    <a asp-action="Create" asp-controller="Meter" class="btn btn-light btn-sm shadow-sm">
+                        <i class="bi bi-plus-circle me-1"></i> Single Add
+                    </a>
+                </div>
+
+                <div class="card-body p-4">
+                    <div class="alert alert-info border-0 shadow-sm mb-4">
+                        <i class="bi bi-info-circle-fill me-2"></i>
+                        <strong>Instructions:</strong> Paste or type serial numbers below. Each number must be on a <strong>new line</strong>.
+                    </div>
+
+                    <form asp-controller="Meter" asp-action="BulkCreate" method="post">
+                  
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3 fw-bold"></div>
+
+                        <div class="mb-4">
+                            <label asp-for="SerialNumbersRaw" class="form-label fw-bold text-dark">
+                                List of Serial Numbers
+                            </label>
+                         
+                            <textarea asp-for="SerialNumbersRaw"
+                                      class="form-control border-2 font-monospace"
+                                      rows="12"
+                                      placeholder="MTR-001&#10;MTR-002&#10;MTR-003..."
+                                      style="resize: vertical;"></textarea>
+                            <span asp-validation-for="SerialNumbersRaw" class="text-danger small"></span>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg shadow-sm">
+                                <i class="bi bi-cloud-upload-fill me-1"></i> Process Bulk Import
+                            </button>
+                            <a asp-action="Index" class="btn btn-outline-secondary">
+                                <i class="bi bi-arrow-left me-1"></i> Back to Inventory
+                            </a>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="card-footer bg-light text-center py-2 text-muted small">
+                    <i class="bi bi-shield-lock-fill me-1"></i> Restricted to Administrator Access
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

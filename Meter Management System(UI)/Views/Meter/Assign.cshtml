@@ -1,0 +1,38 @@
+﻿@model Meter_Management_System_UI_.Models.ViewModel.AssignMeterViewModel
+
+@{
+    ViewData["Title"] = "Assign Meter to Agent";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow border-0">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">Assign Meter to Agent</h5>
+                </div>
+                <div class="card-body p-4">
+                    <div class="alert alert-secondary">
+                        <strong>Meter Serial:</strong> @Model.SerialNumber
+                    </div>
+
+                    <form asp-action="AssignToAgent" method="post">
+                        <input type="hidden" asp-for="MeterId" name="id" />
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Agent Identification (GUID)</label>
+                            <input type="text" name="agentId" class="form-control"
+                                   placeholder="Enter the agent's unique ID" required />
+                            <span class="text-muted small">This action will update the meter status to 'AssignedToAgent'.</span>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary">Confirm Assignment</button>
+                            <a asp-action="Details" asp-route-id="@Model.MeterId" class="btn btn-outline-secondary">Back to Details</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

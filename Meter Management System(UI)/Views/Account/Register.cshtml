@@ -1,0 +1,88 @@
+﻿@model Meter_Management_System_UI_.Models.ViewModel.RegisterViewModel
+
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-success text-white text-center py-3">
+                    <h4 class="mb-0"><i class="bi bi-person-plus-fill me-2"></i>Create New Account</h4>
+                </div>
+                <div class="card-body p-4">
+                    <h5 class="card-title text-center mb-4 text-muted">Join Meter Management System</h5>
+
+                    <form asp-controller="Account" asp-action="Register" method="post">
+
+                  
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="FullName" class="form-label fw-bold"></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-person"></i></span>
+                                <input asp-for="FullName" class="form-control" placeholder="Enter your full name" />
+                            </div>
+                            <span asp-validation-for="FullName" class="text-danger small"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="Email" class="form-label fw-bold"></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                                <input asp-for="Email" class="form-control" placeholder="example@domain.com" />
+                            </div>
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label asp-for="Password" class="form-label fw-bold"></label>
+                                    <input asp-for="Password" type="password" class="form-control" placeholder="Password" />
+                                    <span asp-validation-for="Password" class="text-danger small"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label asp-for="ConfirmPassword" class="form-label fw-bold"></label>
+                                    <input asp-for="ConfirmPassword" type="password" class="form-control" placeholder="Confirm" />
+                                    <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2 mt-4">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="bi bi-check-circle me-2"></i>Register
+                            </button>
+                        </div>
+
+                        <hr class="my-4 text-muted" />
+
+                      
+                        <div class="text-center">
+                            <span class="text-muted">Already have an account?</span>
+                            <br />
+                            <a asp-controller="Account" asp-action="Login" class="text-decoration-none fw-bold text-success">
+                                <i class="bi bi-box-arrow-in-right me-1"></i>Sign In Here
+                            </a>
+                        </div>
+                    </form>
+                </div>
+                <div class="card-footer text-center bg-light text-muted small">
+                    &copy; 2026 - El Sewedy Electrometer
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
